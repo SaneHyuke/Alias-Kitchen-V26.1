@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.so
+.venv/
+venv/
+env/
+*.egg-info/
+dist/
+build/
+.eggs/
+*.spec
+
+# Flet/Flutter
+.flutter-plugins
+.flutter-plugins-dependencies
+.dart_tool/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Alias runtime (binários são baixados pelo manifesto/fetch, não versionados)
+projects/*/
+!projects/.gitkeep
+binaries/windows/*
+!binaries/windows/.gitkeep
+binaries/linux_x64/*
+!binaries/linux_x64/.gitkeep
+binaries/android_arm64/*
+!binaries/android_arm64/.gitkeep
+*.log
+*.bak
+_test_*.py
+
+# Artefatos locais de build
+*.deb
+*.apk
+*.zip
+*.tar
+*.tar.md5
+*.img
+*.bin
