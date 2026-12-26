@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import asyncio
+import logging
 import threading
 import traceback
 from typing import Callable, Optional
@@ -373,7 +374,7 @@ class AliasApp:
                 self.state.log(f"[ERRO] {name}: {err}", logging.ERROR)
                 # Erros esperados (arquivo/ferramenta ausente, entrada inválida)
                 # não precisam de traceback; inesperados mantêm o detalhe.
-                if not isinstance(e, (FileNotFoundError, ValueError, RuntimeError)):
+                if not isinstance(e, (OSError, ValueError, RuntimeError)):
                     self.state.log(traceback.format_exc(limit=3), logging.ERROR)
                 def bad():
                     self.set_busy(False, f"{name}: erro.")

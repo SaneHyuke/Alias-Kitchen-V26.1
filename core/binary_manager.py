@@ -414,6 +414,10 @@ class BinaryManager:
     @staticmethod
     def _extract_member(raw: Path, archive: str, member: str, dest: Path) -> None:
         dest.parent.mkdir(parents=True, exist_ok=True)
+        # Nunca escrever através de um symlink (ex.: links para ferramentas do
+        # sistema criados por link_system_tools): o link é substituído.
+        if dest.is_symlink():
+            dest.unlink()
         if archive == "zip":
             import zipfile
 
@@ -476,6 +480,8 @@ class BinaryManager:
 
         dest = self.bin_dir / self.tool_filename(name)
         dest.parent.mkdir(parents=True, exist_ok=True)
+        if dest.is_symlink():
+            dest.unlink()
         log.info("Downloading %s -> %s", url, dest)
 
         import tempfile
