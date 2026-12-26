@@ -1,4 +1,8 @@
-# Alias Kitchen
+<p align="center">
+  <img src="assets/icons/alias-kitchen.png" alt="Alias Kitchen" width="160">
+</p>
+
+<h1 align="center">Alias Kitchen</h1>
 
 Interface **Flet** compacta, bonita e fluida para cozinha de ROMs Android — as mesmas funções principais do Maluma Kitchen, com execução em segundo plano (sem travar a interface).
 
