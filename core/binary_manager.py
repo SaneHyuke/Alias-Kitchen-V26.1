@@ -573,9 +573,16 @@ class BinaryManager:
                 continue
             if not spec.get("url"):
                 continue
-            if not force and self.resolve(name).exists:
+            # Preferir o manifesto sobre ferramenta do sistema: o runner/CI e
+            # máquinas com p7zip/e2fsprogs já têm 7z/mke2fs no PATH, e o
+            # download era pulado — empacotando symlink quebrado (wrapper do
+            # sistema) em vez do binário portável do manifesto.
+            status = self.resolve(name)
+            if not force and status.exists and status.source != "system":
                 log.info("Tool already available: %s", name)
                 continue
+            if status.source == "system":
+                log.info("Manifest preferred over system tool: %s", name)
 
             def _progress(done: int, total: Optional[int], _name: str = name) -> None:
                 if on_progress:
