@@ -31,7 +31,7 @@ jobs:
         shell: pwsh
         run: |
           pyinstaller --noconfirm --clean --windowed --name ALIAS-KITCHEN `
-            --collect-all flet `
+            --collect-all flet --collect-all flet_desktop `
             --add-data "locales;locales" `
             --add-data "assets;assets" `
             --add-data "plugins;plugins" `

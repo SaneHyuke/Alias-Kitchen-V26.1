@@ -35,7 +35,7 @@ jobs:
       - name: Build Linux app (PyInstaller)
         run: |
           pyinstaller --noconfirm --clean --windowed --name ALIAS-KITCHEN \
-            --collect-all flet \
+            --collect-all flet --collect-all flet_desktop \
             --add-data "locales:locales" \
             --add-data "assets:assets" \
             --add-data "plugins:plugins" \
@@ -63,7 +63,7 @@ jobs:
       - name: Build single-file executable
         run: |
           pyinstaller --noconfirm --clean --onefile --windowed --name ALIAS-KITCHEN-linux-x64 \
-            --collect-all flet \
+            --collect-all flet --collect-all flet_desktop \
             --add-data "locales:locales" \
             --add-data "assets:assets" \
             --add-data "plugins:plugins" \

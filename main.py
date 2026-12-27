@@ -11,7 +11,33 @@ if ROOT not in sys.path:
 from core.config import ensure_app_dirs
 
 
+def _prepare_frozen_runtime():
+    """Executável congelado (PyInstaller): garante o runtime do Flet.
+
+    O Flet 1.x abre a janela desktop pelo pacote ``flet_desktop``. Sem ele
+    embutido, o Flet tenta rodar ``pip install flet-desktop`` em tempo de
+    execução — impossível dentro de um binário congelado — e o app fecha
+    com ``ModuleNotFoundError``.
+    """
+    if not getattr(sys, "frozen", False):
+        return
+    meipass = getattr(sys, "_MEIPASS", None)
+    if meipass and meipass not in sys.path:
+        sys.path.append(meipass)
+    try:
+        import flet_desktop  # noqa: F401
+    except ImportError as exc:
+        print(
+            "Alias Kitchen: o runtime 'flet-desktop' não foi embutido no executável.\n"
+            "Baixe uma build atualizada na release ou execute a partir do código:\n"
+            "  .venv/bin/python main.py\n",
+            file=sys.stderr,
+        )
+        raise SystemExit(1) from exc
+
+
 def main():
+    _prepare_frozen_runtime()
     ensure_app_dirs()
 
     try:

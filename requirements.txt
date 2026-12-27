@@ -4,7 +4,10 @@
 #   .venv/bin/pip install -r requirements.txt
 #   .venv/bin/python main.py
 
-flet>=0.23.0
+# flet e flet-desktop pinados na mesma versão: o runtime desktop deve bater
+# exatamente com a versão do SDK (senão o Flet tenta rodar pip em runtime).
+flet==1.2.1
+flet-desktop==1.2.1
 requests>=2.32.0
 lz4>=4.0.0
 

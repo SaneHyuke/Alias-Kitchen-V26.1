@@ -28,7 +28,7 @@ jobs:
         shell: pwsh
         run: |
           python -m PyInstaller --noconfirm --clean --windowed --name ALIAS-KITCHEN `
-            --collect-all flet `
+            --collect-all flet --collect-all flet_desktop `
             --add-data "assets;assets" `
             --add-data "locales;locales" `
             --add-data "plugins;plugins" `
@@ -68,7 +68,7 @@ jobs:
       - name: Build Linux package
         run: |
           python -m PyInstaller --noconfirm --clean --windowed --name ALIAS-KITCHEN \
-            --collect-all flet \
+            --collect-all flet --collect-all flet_desktop \
             --add-data "assets:assets" \
             --add-data "locales:locales" \
             --add-data "plugins:plugins" \
@@ -106,7 +106,7 @@ jobs:
       - name: Build macOS package
         run: |
           python -m PyInstaller --noconfirm --clean --windowed --name ALIAS-KITCHEN \
-            --collect-all flet \
+            --collect-all flet --collect-all flet_desktop \
             --add-data "assets:assets" \
             --add-data "locales:locales" \
             --add-data "plugins:plugins" \
