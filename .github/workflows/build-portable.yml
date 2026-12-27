@@ -74,6 +74,9 @@ jobs:
             --add-data "plugins:plugins" \
             --add-data "binaries:binaries" \
             main.py
+          # Nunca embarcar libstdc++ do builder: sombreia a do sistema e quebra
+          # EGL/Mesa no cliente Flet em distros mais novas.
+          find dist/ALIAS-KITCHEN -name 'libstdc++.so.6' -delete
           tar -C dist -czf ALIAS-KITCHEN-linux-${{ matrix.arch }}-portable.tar.gz ALIAS-KITCHEN
       - uses: actions/upload-artifact@v4
         with:

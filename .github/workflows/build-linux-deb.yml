@@ -41,6 +41,9 @@ jobs:
             --add-data "plugins:plugins" \
             --add-data "binaries:binaries" \
             main.py
+          # Nunca embarcar libstdc++ do builder: sombreia a do sistema no
+          # cliente Flet e quebra EGL/Mesa em distros mais novas.
+          find dist/ALIAS-KITCHEN -name 'libstdc++.so.6' -delete
 
       - name: Build .deb package
         run: |

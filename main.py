@@ -35,6 +35,20 @@ def _prepare_frozen_runtime():
         )
         raise SystemExit(1) from exc
 
+    # O PyInstaller coleta libstdc++.so.6 como dependência do 7z empacotado, e
+    # o bootloader põe o diretório do app no LD_LIBRARY_PATH. O cliente Flet
+    # (subprocesso) herda esse caminho e carrega a cópia ANTIGA em vez da do
+    # sistema — em distros novos o Mesa/EGL pede GLIBCXX mais recente, falha e
+    # a janela não abre ("No provider of eglGetPlatformDisplayEXT"). Remover a
+    # cópia sombra: subprocessos (cliente Flet, 7z, ferramentas) usam a lib do
+    # sistema, que é sempre a correta para portabilidade.
+    if sys.platform.startswith("linux") and meipass:
+        shadow = os.path.join(meipass, "libstdc++.so.6")
+        try:
+            os.unlink(shadow)
+        except OSError:
+            pass  # já ausente ou instalação sem permissão de escrita
+
 
 def main():
     _prepare_frozen_runtime()
