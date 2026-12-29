@@ -1,0 +1,25 @@
+[project]
+name = "alias-kitchen"
+version = "26.1"
+description = "Alias Kitchen — cozinha de ROM Android (Flet)"
+# Dependências que funcionam em TODAS as plataformas (incl. Android):
+# o APK embute estas via pip no serious-python do Android.
+# requirements.txt continua servindo para o venv desktop.
+dependencies = [
+    "flet==1.2.1",
+    "requests>=2.32.0",
+]
+
+# Extras apenas de desktop: flet-desktop (runtime de janela) e lz4
+# (extensão C sem wheel para Android — o extractor já cai no binário lz4).
+[tool.flet.linux.dependencies]
+flet-desktop = "==1.2.1"
+lz4 = ">=4.0.0"
+
+[tool.flet.windows.dependencies]
+flet-desktop = "==1.2.1"
+lz4 = ">=4.0.0"
+
+[tool.flet.macos.dependencies]
+flet-desktop = "==1.2.1"
+lz4 = ">=4.0.0"

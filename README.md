@@ -26,7 +26,29 @@ python3 -m venv .venv
 .venv/bin/python main.py
 ```
 
-Plataformas: Linux x64 · Windows x64 · Android ARM64 (core).
+Plataformas: Linux x64 · Windows x64 · macOS · Android ARM64 (APK).
+
+## Android (APK)
+
+O Alias Kitchen roda natamente no Android (APK ARM64) via Flet:
+
+- **Instalar:** baixe `ALIAS-KITCHEN-android-arm64.apk` na [Release](https://github.com/SaneHyuke/Alias-Kitchen-V26.1/releases/latest) e instale ("permitir apps desconhecidos" se preciso)
+- **Permissão de arquivos:** ao abrir a cozinha pela primeira vez, conceda o acesso a "todos os arquivos" (o app pede `MANAGE_EXTERNAL_STORAGE`) para ler/escrever os zips de ROM
+- **Ferramentas:** não vêm no APK (o tamanho fica pequeno); baixe os módulos dentro do app em **Configurações → Binários → Baixar todos os módulos** (manifesto, arquétipo ARM64)
+
+Build local do APK (o CLI baixa o Flutter e complementa o SDK sozinho):
+
+```bash
+.venv/bin/flet build apk --yes --project ALIAS-KITCHEN \
+  --org com.aliaskitchen --bundle-id com.aliaskitchen.kitchen \
+  --product "ALIAS KITCHEN" --android-permissions "MANAGE_EXTERNAL_STORAGE" \
+  --exclude binaries --exclude projects --exclude profiles
+# -> build/app/outputs/flutter-apk/app-release.apk
+```
+
+> Nota: a versão Android não embute `flet-desktop`/`lz4` (dependências
+> desktop em `pyproject.toml`); descompactação `.lz4` usa o binário `lz4`
+> baixado pelo manifesto quando necessário.
 
 ## Baixar os módulos/binários
 
@@ -46,13 +68,14 @@ embutidos nos pacotes gerados pelos **Workflows/Releases** do GitHub.
 ## Releases (GitHub Actions)
 
 Workflows em `.github/workflows/` (build portável Windows/Linux/macOS,
-`.deb` Linux, CI e release):
+`.deb` Linux, **APK Android**, CI e release):
 
 - **Manual:** Actions → **Release** → *Run workflow* com a tag (ex.: `v26.1`)
-- **Automática:** push de tag `v*` dispara o **Build Portable**, que publica a Release
+- **Automática:** push de tag `v*` dispara o **Build Portable** e o **Build Android**, que publicam a Release
 
 Artefatos: `ALIAS-KITCHEN-windows-x64-portable.zip`, `.deb`,
-`ALIAS-KITCHEN-linux-x64-portable.tar.gz`, executável `ALIAS-KITCHEN-linux-x64`.
+`ALIAS-KITCHEN-linux-x64-portable.tar.gz`, executável `ALIAS-KITCHEN-linux-x64`
+e `ALIAS-KITCHEN-android-arm64.apk`.
 
 ## Estrutura
 
