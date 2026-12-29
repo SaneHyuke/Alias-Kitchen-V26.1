@@ -21,6 +21,7 @@ from core.config import APP_NAME, VERSION, get_platform_key
 from ui_flet.state import AppState
 from ui_flet import theme as T
 from ui_flet.compat import dropdown_option, tabs_control
+from ui_flet.gta_loader import BootSplashOverlay, GtaOrbitalLoader
 
 
 def _platform_label() -> str:
@@ -44,6 +45,7 @@ class AliasApp:
         self._refresh_project_dropdown()
         self._log_startup()
         self.show("project")
+        self.show_boot_splash()
 
     # ---------------- page/setup ----------------
     def _setup_page(self):
@@ -79,7 +81,8 @@ class AliasApp:
         )
         self.status_text = ft.Text("Pronto.", size=12, color=T.MUTED, expand=True, no_wrap=True)
         self.progress = ft.ProgressBar(value=0, height=4, color=T.ACCENT, bgcolor=T.SURFACE_3, visible=False)
-        self.busy_ring = ft.ProgressRing(width=16, height=16, stroke_width=2, color=T.ACCENT, visible=False)
+        self.busy_orbital = GtaOrbitalLoader(size=22, show_percent=False)
+        self.busy_ring = ft.Container(visible=False, content=self.busy_orbital.control)
         self.env_chip = self._chip(_platform_label(), Icons.MEMORY_ROUNDED)
 
         header = ft.Container(
@@ -176,7 +179,26 @@ class AliasApp:
         ], spacing=0, expand=True)
 
         body = ft.Row([rail, center], spacing=0, expand=True)
-        self.page.add(ft.Column([header, body], spacing=0, expand=True))
+        self.bg_loader_orbital = GtaOrbitalLoader(size=42, show_percent=False)
+        self.bg_loader_title = ft.Text("Processando...", size=12, weight=ft.FontWeight.W_600, color=T.TEXT, no_wrap=True)
+        self.bg_loader_sub = ft.Text("Processando em segundo plano", size=11, color=T.ACCENT, font_family="monospace")
+        self.bg_loader_hud = ft.Container(
+            right=18,
+            bottom=168,
+            visible=False,
+            bgcolor=T.SURFACE,
+            border=ft.Border.all(1, T.BORDER),
+            border_radius=12,
+            padding=ft.Padding.symmetric(horizontal=14, vertical=10),
+            shadow=ft.BoxShadow(blur_radius=18, color="#00000055", offset=ft.Offset(0, 6)),
+            content=ft.Row([
+                self.bg_loader_orbital.control,
+                ft.Column([self.bg_loader_title, self.bg_loader_sub], spacing=2, tight=True),
+            ], spacing=12, tight=True, vertical_alignment=ft.CrossAxisAlignment.CENTER),
+        )
+        self.boot_splash = BootSplashOverlay(self.page, VERSION)
+        main_shell = ft.Column([header, body], spacing=0, expand=True)
+        self.page.add(ft.Stack([main_shell, self.bg_loader_hud, self.boot_splash.root], expand=True))
 
     def _chip(self, text: str, icon: str) -> ft.Control:
         return ft.Container(
@@ -344,14 +366,23 @@ class AliasApp:
             except Exception:
                 pass
 
+    def show_boot_splash(self):
+        self.boot_splash.start()
+
     def set_busy(self, busy: bool, message: Optional[str] = None):
         self._busy = busy
         self.busy_ring.visible = busy
+        self.bg_loader_hud.visible = busy
         self.progress.visible = busy
         if busy:
             self.progress.value = None  # indeterminate
+            self.bg_loader_title.value = (message or "Processando...").rstrip(".")
+            self.busy_orbital.start(self.page)
+            self.bg_loader_orbital.start(self.page)
         else:
             self.progress.value = 0
+            self.busy_orbital.stop()
+            self.bg_loader_orbital.stop()
         if message:
             self.status_text.value = message
         self.page.update()

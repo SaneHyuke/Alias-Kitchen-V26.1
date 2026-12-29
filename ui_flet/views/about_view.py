@@ -38,8 +38,13 @@ def build(app) -> ft.Control:
                     ft.Text(APP_NAME, size=30, weight=ft.FontWeight.W_800, color=T.TEXT),
                     ft.Text("ROM Kitchen compacta, bonita e fluida.", size=13, color=T.MUTED),
                 ], spacing=4, expand=True),
+                ft.FilledTonalButton(
+                    "Ver tela de carregamento",
+                    icon=Icons.REFRESH_ROUNDED,
+                    on_click=lambda e: app.show_boot_splash(),
+                ),
                 badge,
-            ], spacing=16, vertical_alignment=ft.CrossAxisAlignment.CENTER),
+            ], spacing=12, vertical_alignment=ft.CrossAxisAlignment.CENTER),
             ft.Divider(color=T.BORDER),
             ft.Text(
                 "O Alias Kitchen reúne as funções essenciais do Maluma Kitchen em uma interface "
