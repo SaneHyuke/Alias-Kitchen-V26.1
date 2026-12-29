@@ -77,15 +77,12 @@
       "required": true,
       "platforms": {
         "windows": {
-          "url": "https://raw.githubusercontent.com/SaneHyuke/MIO-KITCHEN-SOURCE/master/bin/Windows/AMD64/img2simg.exe",
+          "url": "https://raw.githubusercontent.com/mcajun87/MIO-KITCHEN-SOURCE/main/bin/Windows/AMD64/img2simg.exe",
           "sha256": "bdbf987d7f6d70edd03cd5daf8aaf22978f7607f230b2990979bf74b38ea956d"
         },
-        "linux_x64": {
-          "url": "https://raw.githubusercontent.com/SaneHyuke/MIO-KITCHEN-SOURCE/master/bin/Linux/x86_64/img2simg",
-          "sha256": "11d03911e46f2cce3f8f2f30f015699998b8157420e800c4ed09ee57e6c91f9a"
-        },
+        "linux_x64": "",
         "android_arm64": {
-          "url": "https://raw.githubusercontent.com/SaneHyuke/MIO-KITCHEN-SOURCE/master/bin/Android/aarch64/img2simg",
+          "url": "https://raw.githubusercontent.com/mcajun87/MIO-KITCHEN-SOURCE/main/bin/Android/aarch64/img2simg",
           "sha256": "043941d912cf0bcf80895c8e42b7dd58d08d29ec4bbc7ccd33ba7f4bd205afa1"
         }
       }
@@ -115,7 +112,7 @@
       "required": true,
       "platforms": {
         "windows": {
-          "url": "https://raw.githubusercontent.com/SaneHyuke/MIO-KITCHEN-SOURCE/master/bin/Windows/AMD64/lpmake.exe",
+          "url": "https://raw.githubusercontent.com/mcajun87/MIO-KITCHEN-SOURCE/main/bin/Windows/AMD64/lpmake.exe",
           "sha256": "1b9974cb305f27a44ea688c8306395a36c088d8bc26738f4db242ca16c9fe26e"
         },
         "linux_x64": {
@@ -189,15 +186,12 @@
       "required": true,
       "platforms": {
         "windows": {
-          "url": "https://raw.githubusercontent.com/SaneHyuke/MIO-KITCHEN-SOURCE/master/bin/Windows/AMD64/mkfs.erofs.exe",
+          "url": "https://raw.githubusercontent.com/mcajun87/MIO-KITCHEN-SOURCE/main/bin/Windows/AMD64/mkfs.erofs.exe",
           "sha256": "3ae22df2c3ea1808c19cb097e81076ff5f7fbb74843a3b39ccc7e96a8f5424bf"
         },
-        "linux_x64": {
-          "url": "https://raw.githubusercontent.com/SaneHyuke/MIO-KITCHEN-SOURCE/master/bin/Linux/x86_64/mkfs.erofs",
-          "sha256": "c84d85fe5ed6adb62283705d853ff33001e355967c183c75041f6b16ce9501b9"
-        },
+        "linux_x64": "",
         "android_arm64": {
-          "url": "https://raw.githubusercontent.com/SaneHyuke/MIO-KITCHEN-SOURCE/master/bin/Android/aarch64/mkfs.erofs",
+          "url": "https://raw.githubusercontent.com/mcajun87/MIO-KITCHEN-SOURCE/main/bin/Android/aarch64/mkfs.erofs",
           "sha256": "477057ddc619cf6cb7a31786b2562eacb9395310d9d8267e2fe3e44f5941571d"
         }
       }
@@ -208,15 +202,12 @@
       "required": true,
       "platforms": {
         "windows": {
-          "url": "https://raw.githubusercontent.com/SaneHyuke/MIO-KITCHEN-SOURCE/master/bin/Windows/AMD64/extract.erofs.exe",
+          "url": "https://raw.githubusercontent.com/mcajun87/MIO-KITCHEN-SOURCE/main/bin/Windows/AMD64/extract.erofs.exe",
           "sha256": "82386efd97b7f65ffed64233174e1dabf7283f417285a70317e30338bc992502"
         },
-        "linux_x64": {
-          "url": "https://raw.githubusercontent.com/SaneHyuke/MIO-KITCHEN-SOURCE/master/bin/Linux/x86_64/extract.erofs",
-          "sha256": "3746c94c5adb6a9389e362091050d0861931157cad99fdc8b4427c66c6d0dafe"
-        },
+        "linux_x64": "",
         "android_arm64": {
-          "url": "https://raw.githubusercontent.com/SaneHyuke/MIO-KITCHEN-SOURCE/master/bin/Android/aarch64/extract.erofs",
+          "url": "https://raw.githubusercontent.com/mcajun87/MIO-KITCHEN-SOURCE/main/bin/Android/aarch64/extract.erofs",
           "sha256": "66459c2c3fec9a816bfd69c4e919e6aa8fa754dfc859ddb2e3e5fbad65b70beb"
         }
       }
@@ -248,15 +239,12 @@
       "required": true,
       "platforms": {
         "windows": {
-          "url": "https://raw.githubusercontent.com/SaneHyuke/MIO-KITCHEN-SOURCE/master/bin/Windows/AMD64/make_ext4fs.exe",
+          "url": "https://raw.githubusercontent.com/mcajun87/MIO-KITCHEN-SOURCE/main/bin/Windows/AMD64/make_ext4fs.exe",
           "sha256": "79a85c1fe5b9f0d7621dc0284d8fc203a1da6d06e2ceac6b55564e1f8c23ea60"
         },
-        "linux_x64": {
-          "url": "https://raw.githubusercontent.com/SaneHyuke/MIO-KITCHEN-SOURCE/master/bin/Linux/x86_64/make_ext4fs",
-          "sha256": "cd7f6622536ec90f067b0b9cf648a7e9471bcebc5fee4a83f161348c210dd5f3"
-        },
+        "linux_x64": "",
         "android_arm64": {
-          "url": "https://raw.githubusercontent.com/SaneHyuke/MIO-KITCHEN-SOURCE/master/bin/Android/aarch64/make_ext4fs",
+          "url": "https://raw.githubusercontent.com/mcajun87/MIO-KITCHEN-SOURCE/main/bin/Android/aarch64/make_ext4fs",
           "sha256": "c9becdb6bc439b43e5e2ed6956fc1e28f20993b24b89b99cd3fbc10b679757fc"
         }
       }
@@ -267,15 +255,12 @@
       "required": true,
       "platforms": {
         "windows": {
-          "url": "https://raw.githubusercontent.com/SaneHyuke/MIO-KITCHEN-SOURCE/master/bin/Windows/AMD64/mke2fs.exe",
+          "url": "https://raw.githubusercontent.com/mcajun87/MIO-KITCHEN-SOURCE/main/bin/Windows/AMD64/mke2fs.exe",
           "sha256": "677532aaa20664bba145db0d906238507d1c4c0429cefffe019b333d6a4fca34"
         },
-        "linux_x64": {
-          "url": "https://raw.githubusercontent.com/SaneHyuke/MIO-KITCHEN-SOURCE/master/bin/Linux/x86_64/mke2fs",
-          "sha256": "d96fdbf9b828d5e0f189b402153b044b54aa5e5314d15083a14e00a6cf228a3d"
-        },
+        "linux_x64": "",
         "android_arm64": {
-          "url": "https://raw.githubusercontent.com/SaneHyuke/MIO-KITCHEN-SOURCE/master/bin/Android/aarch64/mke2fs",
+          "url": "https://raw.githubusercontent.com/mcajun87/MIO-KITCHEN-SOURCE/main/bin/Android/aarch64/mke2fs",
           "sha256": "b0b626ea3b9ecd80eb666e5bb02d093708a405807d43a654ab0c978142f3cb92"
         }
       }
@@ -286,15 +271,12 @@
       "required": true,
       "platforms": {
         "windows": {
-          "url": "https://raw.githubusercontent.com/SaneHyuke/MIO-KITCHEN-SOURCE/master/bin/Windows/AMD64/e2fsdroid.exe",
+          "url": "https://raw.githubusercontent.com/mcajun87/MIO-KITCHEN-SOURCE/main/bin/Windows/AMD64/e2fsdroid.exe",
           "sha256": "52beb66f375f1825c840d300313ea5de2ed6c38a525de05d0166e1e74988e58b"
         },
-        "linux_x64": {
-          "url": "https://raw.githubusercontent.com/SaneHyuke/MIO-KITCHEN-SOURCE/master/bin/Linux/x86_64/e2fsdroid",
-          "sha256": "2dfb4fa5fb8e0a0c7e80436529c95eccf8fb029e34b7c408a75c16d569669a06"
-        },
+        "linux_x64": "",
         "android_arm64": {
-          "url": "https://raw.githubusercontent.com/SaneHyuke/MIO-KITCHEN-SOURCE/master/bin/Android/aarch64/e2fsdroid",
+          "url": "https://raw.githubusercontent.com/mcajun87/MIO-KITCHEN-SOURCE/main/bin/Android/aarch64/e2fsdroid",
           "sha256": "579d1e1560b8946994e34b4bb39091dd3d234da959570712ed8a052076c6f586"
         }
       }
@@ -305,13 +287,10 @@
       "required": true,
       "platforms": {
         "windows": {
-          "url": "https://raw.githubusercontent.com/SaneHyuke/MIO-KITCHEN-SOURCE/master/bin/Windows/AMD64/mkfs.f2fs.exe",
+          "url": "https://raw.githubusercontent.com/mcajun87/MIO-KITCHEN-SOURCE/main/bin/Windows/AMD64/mkfs.f2fs.exe",
           "sha256": "9a54ca450d3cd0b292b4a8b2dbfcc202bdf471aede98c25aa09728d6b8b1931d"
         },
-        "linux_x64": {
-          "url": "https://raw.githubusercontent.com/SaneHyuke/MIO-KITCHEN-SOURCE/master/bin/Linux/x86_64/mkfs.f2fs",
-          "sha256": "144d9896580185a042f8b9607c30901eb5bb1901d4b924ef12068c78c0e9243d"
-        },
+        "linux_x64": "",
         "android_arm64": ""
       }
     },
@@ -321,13 +300,10 @@
       "required": true,
       "platforms": {
         "windows": {
-          "url": "https://raw.githubusercontent.com/SaneHyuke/MIO-KITCHEN-SOURCE/master/bin/Windows/AMD64/sload.f2fs.exe",
+          "url": "https://raw.githubusercontent.com/mcajun87/MIO-KITCHEN-SOURCE/main/bin/Windows/AMD64/sload.f2fs.exe",
           "sha256": "3e3ef4b882befb42a1b351083e0e40fe4f90579b468421344fe257b94ef29fcd"
         },
-        "linux_x64": {
-          "url": "https://raw.githubusercontent.com/SaneHyuke/MIO-KITCHEN-SOURCE/master/bin/Linux/x86_64/sload.f2fs",
-          "sha256": "755877ff1fe675ddeefb9046f6114ce1b309ae303103701313b2aa325633626b"
-        },
+        "linux_x64": "",
         "android_arm64": ""
       }
     },
@@ -337,7 +313,7 @@
       "required": true,
       "platforms": {
         "windows": {
-          "url": "https://raw.githubusercontent.com/SaneHyuke/MIO-KITCHEN-SOURCE/master/bin/Windows/AMD64/magiskboot.exe",
+          "url": "https://raw.githubusercontent.com/mcajun87/MIO-KITCHEN-SOURCE/main/bin/Windows/AMD64/magiskboot.exe",
           "sha256": "d597dce02943df7631cb714d5faae2380d938715722a3d9f183f531d16dbdbec"
         },
         "linux_x64": {

@@ -31,6 +31,17 @@ binaries/windows/*
 !binaries/windows/.gitkeep
 binaries/linux_x64/*
 !binaries/linux_x64/.gitkeep
+# Ferramentas MIO versionadas: o upstream SaneHyuke/MIO-KITCHEN-SOURCE foi
+# apagado; estes 8 binários (SHA validado) ficam no repo para o build linux
+# não depender de externo. URLs linux_x64 do manifesto ficam vazias p/ eles.
+!binaries/linux_x64/e2fsdroid
+!binaries/linux_x64/extract.erofs
+!binaries/linux_x64/img2simg
+!binaries/linux_x64/make_ext4fs
+!binaries/linux_x64/mke2fs
+!binaries/linux_x64/mkfs.erofs
+!binaries/linux_x64/mkfs.f2fs
+!binaries/linux_x64/sload.f2fs
 binaries/android_arm64/*
 !binaries/android_arm64/.gitkeep
 *.log
