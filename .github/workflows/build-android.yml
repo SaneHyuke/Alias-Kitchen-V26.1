@@ -43,7 +43,9 @@ jobs:
           ANDROID_HOME: /usr/lib/android-sdk
       - name: Collect APK
         run: |
-          cp build/app/outputs/flutter-apk/app-release.apk ALIAS-KITCHEN-android-arm64.apk
+          find build -name "*.apk" -exec ls -lh {} \;
+          cp build/apk/ALIAS-KITCHEN.apk ALIAS-KITCHEN-android-arm64.apk 2>/dev/null \
+            || cp build/apk/*.apk ALIAS-KITCHEN-android-arm64.apk
           ls -lh ALIAS-KITCHEN-android-arm64.apk
       - uses: actions/upload-artifact@v4
         with:
