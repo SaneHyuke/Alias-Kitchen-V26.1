@@ -2,6 +2,13 @@
   "version": 2,
   "description": "Manifesto de binários externos do MALUMA-KITCHEN-ICECREAM. Gerenciado por core/binary_manager.py e scripts/fetch_binaries.py. 'sha256' refere-se ao arquivo instalado (já extraído); quando ausente, o download não é verificado.",
   "tools": {
+    "apktool": {
+      "category": "android",
+      "description": "Apktool 3.1.2 (JAR instalado manualmente em Ferramentas → Apktool)",
+      "version": "3.1.2",
+      "required": false,
+      "platforms": {}
+    },
     "7z": {
       "category": "extraction",
       "description": "Extrair zip/tar/7z (Windows: 7zr standalone oficial)",

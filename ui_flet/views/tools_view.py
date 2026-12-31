@@ -31,6 +31,64 @@ def build(app) -> ft.Control:
     p = s.current_project
     proj = Path(p.dir) if p else None
 
+    # ---------- Apktool ----------
+    from core.apktool import APKTOOL_VERSION, install_apktool, run_apktool
+
+    apk_source = ft.TextField(label="APK ou pasta decodificada", dense=True, border_color=T.BORDER)
+    apk_output = ft.TextField(label="Novo caminho de saída", dense=True, border_color=T.BORDER)
+    apk_status = ft.Text("Instale o JAR pelo seletor para usar o módulo.", size=12, color=T.MUTED, selectable=True)
+
+    async def import_apktool(_):
+        picker = ft.FilePicker()
+        app.page.services.append(picker)
+        app.page.update()
+        try:
+            files = await picker.pick_files(allow_multiple=False, allowed_extensions=["jar"],
+                                            dialog_title=f"Selecionar Apktool {APKTOOL_VERSION}")
+            if not files or not files[0].path:
+                return
+            source = files[0].path
+            def done(path):
+                apk_status.value = f"Apktool instalado em {path}"
+                app.toast("Apktool instalado.")
+                app.page.update()
+            app.run_bg("Instalar Apktool", lambda: install_apktool(source, s.binaries), on_done=done)
+        except Exception as exc:
+            app.toast(f"Erro ao selecionar JAR: {exc}", error=True)
+        finally:
+            if picker in app.page.services:
+                app.page.services.remove(picker)
+                app.page.update()
+
+    def apk_operation(operation):
+        def run(_):
+            source = (apk_source.value or "").strip()
+            output = (apk_output.value or "").strip()
+            if not source or not output:
+                app.toast("Informe a origem e a saída.", error=True)
+                return
+            def done(result):
+                apk_status.value = result
+                app.toast("Operação Apktool concluída.")
+                app.page.update()
+            def failed(error):
+                apk_status.value = str(error)
+                app.page.update()
+            app.run_bg("Apktool", lambda: run_apktool(operation, source, output, s.binaries),
+                       on_done=done, on_error=failed)
+        return run
+
+    apktool_card = _card(f"Apktool {APKTOOL_VERSION}", Icons.CODE_ROUNDED, ft.Column([
+        ft.OutlinedButton("Instalar JAR local", icon=Icons.FOLDER_OPEN_ROUNDED, on_click=import_apktool),
+        ft.Text("Requer Java no PATH. Selecione um JAR de origem confiável.", size=11, color=T.MUTED),
+        apk_source, apk_output,
+        ft.Row([
+            ft.FilledTonalButton("Decodificar APK", on_click=apk_operation("decode")),
+            ft.OutlinedButton("Compilar APK", on_click=apk_operation("build")),
+        ], spacing=8, wrap=True),
+        apk_status,
+    ], spacing=8))
+
     # ---------- Device Tree ----------
     dt_dump = ft.TextField(label="Pasta do dump/ROM extraída", dense=True, expand=True,
                            value=str(proj / "workspace") if proj else "", border_color=T.BORDER)
@@ -171,6 +229,7 @@ def build(app) -> ft.Control:
         ft.Text("Ferramentas", size=22, weight=ft.FontWeight.W_800, color=T.TEXT),
         ft.Text("Device tree, scripts e plugins no mesmo lugar.", size=12, color=T.MUTED),
         tabs_control([
+            ("Apktool", ft.Container(apktool_card, padding=ft.Padding.only(top=10))),
             ("Device Tree", ft.Container(dt_card, padding=ft.Padding.only(top=10))),
             ("Scripts", ft.Container(scripts_card, padding=ft.Padding.only(top=10))),
             ("Plugins", ft.Container(plugins_card, padding=ft.Padding.only(top=10))),

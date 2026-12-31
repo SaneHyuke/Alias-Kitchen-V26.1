@@ -54,6 +54,7 @@ TOOLS = [
     "signapk",
     "baksmali",
     "smali",
+    "apktool",
 ]
 
 TOOL_CATEGORIES: Dict[str, str] = {
@@ -81,6 +82,7 @@ TOOL_CATEGORIES: Dict[str, str] = {
     "signapk": "signing",
     "baksmali": "signing",
     "smali": "signing",
+    "apktool": "android",
 }
 
 # Optional per-platform filename overrides.
@@ -129,6 +131,7 @@ NAME_OVERRIDES: Dict[str, Dict[str, str]] = {
 # avbtool is a Python script on every platform.
 for _plat in NAME_OVERRIDES:
     NAME_OVERRIDES[_plat].setdefault("avbtool", "avbtool.py")
+    NAME_OVERRIDES[_plat].setdefault("apktool", "apktool.jar")
 
 # Extra filenames accepted for a logical tool (e.g. upstream 7zz vs 7z).
 TOOL_ALIASES: Dict[str, List[str]] = {

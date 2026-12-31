@@ -65,6 +65,18 @@ pelo manifesto `binaries/manifest.json` — dentro do app em
 Os binários baixados não são versionados (ver `.gitignore`); eles vêm
 embutidos nos pacotes gerados pelos **Workflows/Releases** do GitHub.
 
+### Apktool 3.1.2
+
+Em **Ferramentas → Apktool**, use **Instalar JAR local** para selecionar
+um `apktool.jar` confiável da versão 3.1.2. O módulo requer Java no PATH
+e valida a versão antes da instalação. A versão 3.1.2 não estava disponível
+nas releases oficiais consultadas, portanto o manifesto ainda não oferece
+download automático para ela.
+
+Informe a origem e um caminho de saída novo para decodificar um APK ou
+compilar uma pasta que contenha `apktool.yml`. Para compilar, informe um
+caminho de saída terminado em `.apk`.
+
 ## Releases (GitHub Actions)
 
 Workflows em `.github/workflows/` (build portável Windows/Linux/macOS,
