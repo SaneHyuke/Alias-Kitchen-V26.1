@@ -21,7 +21,7 @@ class ApktoolTests(unittest.TestCase):
         installed = install_apktool(self.jar, self.binaries)
         self.assertEqual(installed.read_bytes(), b"test jar")
         self.jar.write_bytes(b"other jar")
-        with patch("core.apktool._version", return_value="3.1.0"):
+        with patch("core.apktool._version", return_value="3.0.3"):
             with self.assertRaises(ValueError):
                 install_apktool(self.jar, self.binaries)
         self.assertEqual(installed.read_bytes(), b"test jar")

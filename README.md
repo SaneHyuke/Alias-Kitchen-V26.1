@@ -65,13 +65,17 @@ pelo manifesto `binaries/manifest.json` — dentro do app em
 Os binários baixados não são versionados (ver `.gitignore`); eles vêm
 embutidos nos pacotes gerados pelos **Workflows/Releases** do GitHub.
 
-### Apktool 3.1.2
+### Apktool
 
-Em **Ferramentas → Apktool**, use **Instalar JAR local** para selecionar
-um `apktool.jar` confiável da versão 3.1.2. O módulo requer Java no PATH
-e valida a versão antes da instalação. A versão 3.1.2 não estava disponível
-nas releases oficiais consultadas, portanto o manifesto ainda não oferece
-download automático para ela.
+O JAR oficial **3.1.0** está incluído em
+`assets/tools/apktool-3.1.0.jar`. A versão 3.1.2 não estava disponível
+nas [releases oficiais](https://github.com/iBotPeaches/Apktool/releases)
+consultadas. Em **Ferramentas → Apktool**, use **Instalar JAR local** para
+instalar a versão 3.1.2 quando estiver disponível. O módulo requer Java no
+PATH e valida a versão antes da instalação.
+
+SHA-256 do JAR incluído:
+`3f842b204c9f4a6ace43bf6faa67edb7d2b2f816b62c64242332d87554864713`.
 
 Informe a origem e um caminho de saída novo para decodificar um APK ou
 compilar uma pasta que contenha `apktool.yml`. Para compilar, informe um

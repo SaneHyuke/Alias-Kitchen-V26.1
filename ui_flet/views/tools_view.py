@@ -36,7 +36,7 @@ def build(app) -> ft.Control:
 
     apk_source = ft.TextField(label="APK ou pasta decodificada", dense=True, border_color=T.BORDER)
     apk_output = ft.TextField(label="Novo caminho de saída", dense=True, border_color=T.BORDER)
-    apk_status = ft.Text("Instale o JAR pelo seletor para usar o módulo.", size=12, color=T.MUTED, selectable=True)
+    apk_status = ft.Text("Incluído o JAR 3.1.0. Um JAR local 3.1.2 pode ser instalado pelo seletor.", size=12, color=T.MUTED, selectable=True)
 
     async def import_apktool(_):
         picker = ft.FilePicker()
@@ -78,7 +78,7 @@ def build(app) -> ft.Control:
                        on_done=done, on_error=failed)
         return run
 
-    apktool_card = _card(f"Apktool {APKTOOL_VERSION}", Icons.CODE_ROUNDED, ft.Column([
+    apktool_card = _card("Apktool", Icons.CODE_ROUNDED, ft.Column([
         ft.OutlinedButton("Instalar JAR local", icon=Icons.FOLDER_OPEN_ROUNDED, on_click=import_apktool),
         ft.Text("Requer Java no PATH. Selecione um JAR de origem confiável.", size=11, color=T.MUTED),
         apk_source, apk_output,

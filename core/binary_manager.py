@@ -15,7 +15,7 @@ from typing import Callable, Dict, List, Optional, Tuple
 
 # requests is imported lazily inside download_tool(): importing it at startup
 # costs ~0.6-0.7s and most app launches never download anything.
-from .config import BINARIES_DIR, ROOT_DIR, ensure_app_dirs, get_platform_key
+from .config import ASSETS_DIR, BINARIES_DIR, ROOT_DIR, ensure_app_dirs, get_platform_key
 from .logger import get_logger
 
 log = get_logger()
@@ -315,6 +315,10 @@ class BinaryManager:
         for bundled in candidates:
             if bundled.exists():
                 return ToolStatus(name, bundled, True, os.access(bundled, os.X_OK), "bundled")
+        if name == "apktool":
+            shared = ASSETS_DIR / "tools" / "apktool-3.1.0.jar"
+            if shared.is_file():
+                return ToolStatus(name, shared, True, False, "bundled")
         for cand_name in names:
             system = shutil.which(cand_name)
             if system:

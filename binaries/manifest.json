@@ -4,8 +4,10 @@
   "tools": {
     "apktool": {
       "category": "android",
-      "description": "Apktool 3.1.2 (JAR instalado manualmente em Ferramentas → Apktool)",
-      "version": "3.1.2",
+      "description": "Apktool incluído em assets/tools/apktool-3.1.0.jar; versão 3.1.2 aceita por instalação local",
+      "version": "3.1.0",
+      "sha256": "3f842b204c9f4a6ace43bf6faa67edb7d2b2f816b62c64242332d87554864713",
+      "source": "https://github.com/iBotPeaches/Apktool/releases/tag/v3.1.0",
       "required": false,
       "platforms": {}
     },

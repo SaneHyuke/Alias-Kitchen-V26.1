@@ -12,6 +12,7 @@ from pathlib import Path
 from .binary_manager import BinaryManager
 
 APKTOOL_VERSION = "3.1.2"
+SUPPORTED_VERSIONS = (APKTOOL_VERSION, "3.1.0")
 
 
 def _java() -> str:
@@ -42,8 +43,8 @@ def install_apktool(source: str | Path, binaries: BinaryManager) -> Path:
         candidate = Path(tmp) / "apktool.jar"
         shutil.copyfile(source, candidate)
         version = _version(candidate)
-        if version != APKTOOL_VERSION:
-            raise ValueError(f"Versão esperada {APKTOOL_VERSION}; recebida {version!r}.")
+        if version not in SUPPORTED_VERSIONS:
+            raise ValueError(f"Versão incompatível: {version!r}. Suportadas: {', '.join(SUPPORTED_VERSIONS)}.")
         dest = binaries.bin_dir / binaries.tool_filename("apktool")
         os.replace(candidate, dest)
     return dest
@@ -56,8 +57,8 @@ def run_apktool(operation: str, source: str | Path, output: str | Path,
     if not status.exists or not status.path:
         raise RuntimeError("Instale o JAR do Apktool antes de continuar.")
     version = _version(status.path)
-    if version != APKTOOL_VERSION:
-        raise RuntimeError(f"Apktool {APKTOOL_VERSION} necessário; encontrado {version!r}.")
+    if version not in SUPPORTED_VERSIONS:
+        raise RuntimeError(f"Apktool incompatível: {version!r}. Suportadas: {', '.join(SUPPORTED_VERSIONS)}.")
     src = Path(source).expanduser().resolve()
     dest = Path(output).expanduser().resolve()
     if not str(source).strip() or not str(output).strip():
